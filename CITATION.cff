@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "JioPC cloud desktop architecture whitepaper"
+authors:
+  - family-names: "Badve"
+    given-names: "Onkar"
+    alias: "sys-dissect"
+version: "1.0.0"
+date-released: "2026-09-03"
+url: "https://github.com/sys-dissect/jiopc-architecture-whitepaper"

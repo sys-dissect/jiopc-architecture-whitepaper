@@ -1,4 +1,12 @@
 # Architecture, Performance, and Security Analysis of JioPC Cloud Virtual Desktops
+
+> Part of the sys-dissect empirical sandbox series by Onkar Badve. Comparison matrix and sibling teardowns: [github.com/sys-dissect](https://github.com/sys-dissect). Siblings: [Meta Muse](https://github.com/sys-dissect/meta-muse-sandbox-architecture), [Gemini Spark](https://github.com/sys-dissect/gemini-spark-sandbox-architecture), [Gemini Notebook (NotebookLM)](https://github.com/sys-dissect/gemini-notebook-sandbox-architecture).
+
+| Runtime | Isolation | CPU / RAM | Kernel | Egress | Persistence | Measured |
+|---|---|---|---|---|---|---|
+| Azure VM (Standard_D8ls_v5), Accops HyWorks VDI | no sudo, CAP_NET_ADMIN stripped | 8 vCPU Xeon 8370C, 16 GiB | not stated in whitepaper head | mandatory HTTP proxy, direct 80/443 blocked | only $HOME (NFSv4.1) survives sessions | 2026-09 |
+
+
 **A Comprehensive Technical Whitepaper & Engineering Evaluation**
 
 * **Document Version**: 2.0  
@@ -541,3 +549,14 @@ The JioPC virtual desktop represents an intriguing architectural paradox. While 
 * **As an Unprivileged Remote Workstation**: Exceptional. When stripped of its browser GUI and accessed via user-space Tailscale and SSH, it provides **~660+ GFLOPS of AVX-512/VNNI compute**, **581 MB/s continuous disk writes**, and a functional **~5 tokens/sec CPU text generation engine for 9B parameter models (memory-bandwidth bound by virtualized DDR4)**—at zero local power consumption.
 
 With the persistent user-space configurations documented in this report, JioPC can be successfully repurposed into an indispensable asset in any developer or homelabber's infrastructure cluster.
+
+## Cite this
+
+```bibtex
+@misc{badve2026jiopc,
+  author = {Badve, Onkar (sys-dissect)},
+  title  = {JioPC cloud desktop architecture whitepaper},
+  year   = {2026},
+  url    = {https://github.com/sys-dissect/jiopc-architecture-whitepaper}
+}
+```
